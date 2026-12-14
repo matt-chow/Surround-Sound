@@ -207,7 +207,7 @@ export class SyncPlayer {
       a.start(at, this.expectedAt(at));
       this.settle();
     } else a.setRate(act.rate);
-    if (Math.abs(drift - (this.view.driftMs ?? 0)) >= 0.5 || this.view.phase !== "playing") this.set({ driftMs: Math.round(drift * 10) / 10, phase: this.view.phase === "buffering" ? "buffering" : "playing" });
+    if (this.view.driftMs === null || Math.abs(drift - this.view.driftMs) >= 0.5 || this.view.phase !== "playing") this.set({ driftMs: Math.round(drift * 10) / 10, phase: this.view.phase === "buffering" ? "buffering" : "playing" });
   }
 
   private settle() {
