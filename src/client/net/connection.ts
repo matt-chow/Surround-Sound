@@ -164,7 +164,7 @@ async function call<T>(path: string, init?: RequestInit): Promise<T> {
   } catch {
     throw new ApiError("offline", "Can't reach the room service. Check your connection.");
   }
-  const body = await res.json().catch(() => ({}));
+  const body = (await res.json().catch(() => ({}))) as { error?: string; message?: string };
   if (!res.ok) throw new ApiError(body.error ?? "error", body.message ?? (res.status === 404 ? "No room with that code. It may have expired." : `Request failed (${res.status}).`));
   return body as T;
 }
