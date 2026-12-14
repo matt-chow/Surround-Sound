@@ -1,0 +1,548 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-14T23:31:27Z",
+  "title": "Design System: Surround Sound",
+  "extensions": {
+    "colorMeta": {
+      "walnut": {
+        "role": "primary",
+        "displayName": "Walnut",
+        "canonical": "oklch(42.7% 0.068 57.0)",
+        "tonalRamp": [
+          "#0f0a07",
+          "#2e2219",
+          "#533c2c",
+          "#7b5940",
+          "#9e7a60",
+          "#ba9f8c",
+          "#d6c6ba",
+          "#f4ede8"
+        ]
+      },
+      "walnut-deep": {
+        "role": "primary",
+        "displayName": "Walnut Deep",
+        "canonical": "oklch(33.4% 0.052 55.4)",
+        "tonalRamp": [
+          "#0e0a08",
+          "#2c231c",
+          "#503e32",
+          "#765b48",
+          "#987c69",
+          "#b6a092",
+          "#d3c6be",
+          "#f3edea"
+        ]
+      },
+      "walnut-hi": {
+        "role": "primary",
+        "displayName": "Walnut Highlight",
+        "canonical": "oklch(51.6% 0.080 58.6)",
+        "tonalRamp": [
+          "#0f0a07",
+          "#302217",
+          "#563b27",
+          "#7f5738",
+          "#a27858",
+          "#bd9e87",
+          "#d8c5b7",
+          "#f5ede7"
+        ]
+      },
+      "amber": {
+        "role": "secondary",
+        "displayName": "Tape Amber",
+        "canonical": "oklch(76.5% 0.140 72.9)",
+        "tonalRamp": [
+          "#110a03",
+          "#342104",
+          "#5d3900",
+          "#8a5300",
+          "#ae7518",
+          "#c69d67",
+          "#dec5a5",
+          "#f7ede0"
+        ]
+      },
+      "amber-dim": {
+        "role": "secondary",
+        "displayName": "Dim Amber",
+        "canonical": "oklch(63.2% 0.108 74.2)",
+        "tonalRamp": [
+          "#0f0a05",
+          "#30220e",
+          "#573c14",
+          "#805817",
+          "#a4793d",
+          "#be9f76",
+          "#d9c6ae",
+          "#f5ede3"
+        ]
+      },
+      "brick": {
+        "role": "tertiary",
+        "displayName": "Brick",
+        "canonical": "oklch(48.7% 0.145 34.2)",
+        "tonalRamp": [
+          "#130806",
+          "#3b1a13",
+          "#692d1f",
+          "#9c412c",
+          "#c2634d",
+          "#d7917f",
+          "#e9beb3",
+          "#fdeae5"
+        ]
+      },
+      "signal-red": {
+        "role": "tertiary",
+        "displayName": "Signal Red",
+        "canonical": "oklch(61.4% 0.164 34.5)",
+        "tonalRamp": [
+          "#140705",
+          "#3d1910",
+          "#6e2919",
+          "#a23a22",
+          "#c95d44",
+          "#dd8d7a",
+          "#edbcb0",
+          "#ffe9e4"
+        ]
+      },
+      "cream": {
+        "role": "neutral",
+        "displayName": "Cream",
+        "canonical": "oklch(94.5% 0.019 83.1)",
+        "tonalRamp": [
+          "#0c0b0a",
+          "#272521",
+          "#45423b",
+          "#666157",
+          "#878277",
+          "#a9a49d",
+          "#cbc9c4",
+          "#efeeec"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "oklch(97.7% 0.011 84.6)",
+        "tonalRamp": [
+          "#0b0b0a",
+          "#262523",
+          "#44423e",
+          "#64615b",
+          "#85827c",
+          "#a7a5a0",
+          "#cac9c6",
+          "#efeeed"
+        ]
+      },
+      "field-white": {
+        "role": "neutral",
+        "displayName": "Field White",
+        "canonical": "oklch(100.0% 0.000 89.9)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Rule",
+        "canonical": "oklch(86.5% 0.031 81.7)",
+        "tonalRamp": [
+          "#0c0b09",
+          "#28251f",
+          "#474136",
+          "#696050",
+          "#8b8170",
+          "#aba498",
+          "#cdc9c1",
+          "#f0eeeb"
+        ]
+      },
+      "rule-strong": {
+        "role": "neutral",
+        "displayName": "Rule Strong",
+        "canonical": "oklch(79.2% 0.040 80.0)",
+        "tonalRamp": [
+          "#0c0b08",
+          "#29241d",
+          "#494133",
+          "#6c5f4b",
+          "#8e806b",
+          "#ada494",
+          "#cec8bf",
+          "#f1eeea"
+        ]
+      },
+      "charcoal": {
+        "role": "neutral",
+        "displayName": "Charcoal",
+        "canonical": "oklch(27.3% 0.010 61.0)",
+        "tonalRamp": [
+          "#0c0b0a",
+          "#262523",
+          "#45413f",
+          "#65605c",
+          "#87817d",
+          "#a8a4a1",
+          "#cbc8c7",
+          "#efeeed"
+        ]
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Ink 2",
+        "canonical": "oklch(44.9% 0.020 64.3)",
+        "tonalRamp": [
+          "#0c0b0a",
+          "#282422",
+          "#47413b",
+          "#685f57",
+          "#8a8078",
+          "#aba49d",
+          "#ccc8c4",
+          "#f0eeec"
+        ]
+      },
+      "deck": {
+        "role": "neutral",
+        "displayName": "Deck",
+        "canonical": "oklch(24.7% 0.010 67.4)",
+        "tonalRamp": [
+          "#0e0a07",
+          "#282420",
+          "#46413d",
+          "#65605c",
+          "#86817c",
+          "#a9a49f",
+          "#cdc8c3",
+          "#f3ede8"
+        ]
+      },
+      "deck-2": {
+        "role": "neutral",
+        "displayName": "Deck 2",
+        "canonical": "oklch(30.2% 0.012 62.2)",
+        "tonalRamp": [
+          "#0c0b0a",
+          "#272523",
+          "#45413e",
+          "#66605b",
+          "#87817c",
+          "#a9a4a0",
+          "#cbc8c6",
+          "#efeeed"
+        ]
+      },
+      "deck-window": {
+        "role": "neutral",
+        "displayName": "Deck Window",
+        "canonical": "oklch(18.5% 0.008 67.3)",
+        "tonalRamp": [
+          "#0d0b08",
+          "#282421",
+          "#45413e",
+          "#64605d",
+          "#86817d",
+          "#a8a4a0",
+          "#cdc8c4",
+          "#f2eee9"
+        ]
+      },
+      "deck-ink": {
+        "role": "neutral",
+        "displayName": "Deck Ink",
+        "canonical": "oklch(91.0% 0.024 82.1)",
+        "tonalRamp": [
+          "#0c0b09",
+          "#272520",
+          "#464139",
+          "#676054",
+          "#898175",
+          "#aaa49b",
+          "#ccc9c3",
+          "#f0eeec"
+        ]
+      },
+      "deck-ink-2": {
+        "role": "neutral",
+        "displayName": "Deck Ink 2",
+        "canonical": "oklch(73.4% 0.028 76.7)",
+        "tonalRamp": [
+          "#0c0b09",
+          "#282420",
+          "#474138",
+          "#696052",
+          "#8b8173",
+          "#aba499",
+          "#cdc8c2",
+          "#f0eeeb"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Page headings on landing and the now-playing level."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Now-playing track title."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Panel headings."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running text and notes."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Knob labels, lamp text, tags."
+      },
+      "counter": {
+        "displayName": "Counter",
+        "purpose": "Amber tape counter on the deck."
+      },
+      "spine": {
+        "displayName": "Spine",
+        "purpose": "Room code set vertically on the J-card spine."
+      },
+      "room-code": {
+        "displayName": "Room Code",
+        "purpose": "Room code in the share panel."
+      }
+    },
+    "shadows": [
+      {
+        "name": "card-lift",
+        "value": "0 1px 0 rgb(255 255 255 / 0.6) inset, 0 1px 2px rgb(43 38 34 / 0.08), 0 8px 24px -12px rgb(43 38 34 / 0.25)",
+        "purpose": "J-cards, panels, quiet banners."
+      },
+      {
+        "name": "key-skirt",
+        "value": "0 1px 0 rgb(255 255 255 / 0.18) inset, 0 2px 0 #4b2f1b",
+        "purpose": "Primary walnut keys; collapses on press."
+      },
+      {
+        "name": "key-skirt-deck",
+        "value": "0 1px 0 rgb(255 255 255 / 0.1) inset, 0 2px 0 #0f0d0b",
+        "purpose": "Transport keys; collapses on press."
+      },
+      {
+        "name": "deck-edge",
+        "value": "0 2px 0 #14110f, 0 8px 18px -10px rgb(0 0 0 / 0.6)",
+        "purpose": "Sticky transport strip over the page."
+      },
+      {
+        "name": "recess",
+        "value": "inset 0 1px 3px rgb(0 0 0 / 0.7)",
+        "purpose": "Counter window."
+      },
+      {
+        "name": "knob-body",
+        "value": "0 0 0 1px #14110f, 0 3px 6px rgb(43 38 34 / 0.35), inset 0 1px 0 rgb(255 255 255 / 0.12)",
+        "purpose": "Knurled knob cap."
+      },
+      {
+        "name": "lamp-glow",
+        "value": "0 0 6px 1px rgb(232 163 61 / 0.6)",
+        "purpose": "Ok lamp on the deck only."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease",
+        "value": "cubic-bezier(0.2, 0.7, 0.2, 1)",
+        "purpose": "All state transitions."
+      },
+      {
+        "name": "t",
+        "value": "180ms",
+        "purpose": "Default transition duration for colour and border changes."
+      },
+      {
+        "name": "press",
+        "value": "100-120ms",
+        "purpose": "Key travel on press."
+      },
+      {
+        "name": "meter",
+        "value": "80ms linear",
+        "purpose": "Meter segment opacity; 2 Hz refresh under reduced motion."
+      },
+      {
+        "name": "rec-pulse",
+        "value": "1.2s ease-in-out infinite",
+        "purpose": "Recording dot during mic measurement."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "transition 1ms, no animation",
+        "purpose": "prefers-reduced-motion: reduce."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "xxs",
+        "value": "360px"
+      },
+      {
+        "name": "xs",
+        "value": "400px"
+      },
+      {
+        "name": "sm",
+        "value": "480px"
+      },
+      {
+        "name": "md",
+        "value": "640px"
+      },
+      {
+        "name": "lg",
+        "value": "900px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Walnut key with a 2px skirt for every primary action.",
+      "html": "<button class=\"ds-btn ds-btn-primary\">Create a room</button>",
+      "css": ":root{--cream:#f3ecdf;--paper:#fbf7ef;--rule:#ddd1bc;--rule-strong:#c9b99f;--charcoal:#2b2622;--ink-2:#5d534a;--walnut:#6b4528;--walnut-deep:#4b2f1b;--walnut-hi:#8a5c37;--amber:#e8a33d;--amber-dim:#b07f36;--deck:#24201c;--deck-ink:#e9e0d0;--font:'Archivo',ui-sans-serif,system-ui,sans-serif;--r-sm:6px;--r:10px;--ease:cubic-bezier(0.2,0.7,0.2,1);--t:180ms;--shadow-card:0 1px 0 rgb(255 255 255 / 0.6) inset,0 1px 2px rgb(43 38 34 / 0.08),0 8px 24px -12px rgb(43 38 34 / 0.25)}.ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid var(--rule-strong);border-radius:var(--r-sm);background:var(--paper);color:var(--charcoal);font:600 0.9375rem/1 var(--font);cursor:pointer;box-shadow:0 1px 0 rgb(255 255 255 / 0.7) inset,0 1px 1px rgb(43 38 34 / 0.08);transition:background-color var(--t) var(--ease),border-color var(--t) var(--ease),transform 120ms var(--ease)}.ds-btn:hover{background:#fff;border-color:var(--ink-2)}.ds-btn:active{transform:translateY(1px)}.ds-btn:focus-visible{outline:2px solid var(--walnut);outline-offset:2px}.ds-btn-primary{background:var(--walnut);color:var(--paper);border-color:var(--walnut-deep);box-shadow:0 1px 0 rgb(255 255 255 / 0.18) inset,0 2px 0 var(--walnut-deep)}.ds-btn-primary:hover{background:var(--walnut-hi);border-color:var(--walnut-deep)}"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Paper key for secondary actions such as Mute and Share link.",
+      "html": "<button class=\"ds-btn\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 8h3l4-3.5v11L7 12H4zM14 7.5a3.5 3.5 0 0 1 0 5\"/></svg>Mute</button>",
+      "css": ":root{--cream:#f3ecdf;--paper:#fbf7ef;--rule:#ddd1bc;--rule-strong:#c9b99f;--charcoal:#2b2622;--ink-2:#5d534a;--walnut:#6b4528;--walnut-deep:#4b2f1b;--walnut-hi:#8a5c37;--amber:#e8a33d;--amber-dim:#b07f36;--deck:#24201c;--deck-ink:#e9e0d0;--font:'Archivo',ui-sans-serif,system-ui,sans-serif;--r-sm:6px;--r:10px;--ease:cubic-bezier(0.2,0.7,0.2,1);--t:180ms;--shadow-card:0 1px 0 rgb(255 255 255 / 0.6) inset,0 1px 2px rgb(43 38 34 / 0.08),0 8px 24px -12px rgb(43 38 34 / 0.25)}.ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid var(--rule-strong);border-radius:var(--r-sm);background:var(--paper);color:var(--charcoal);font:600 0.9375rem/1 var(--font);cursor:pointer;box-shadow:0 1px 0 rgb(255 255 255 / 0.7) inset,0 1px 1px rgb(43 38 34 / 0.08);transition:background-color var(--t) var(--ease),border-color var(--t) var(--ease),transform 120ms var(--ease)}.ds-btn:hover{background:#fff;border-color:var(--ink-2)}.ds-btn:active{transform:translateY(1px)}.ds-btn:focus-visible{outline:2px solid var(--walnut);outline-offset:2px}"
+    },
+    {
+      "name": "Start Sound Key",
+      "kind": "button",
+      "refersTo": "button-start",
+      "description": "Full-width walnut key that unlocks audio on a listener device.",
+      "html": "<div class=\"ds-start\"><button class=\"ds-btn ds-btn-primary ds-start-btn\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 8h3l4-3.5v11L7 12H4zM14 7.5a3.5 3.5 0 0 1 0 5\"/></svg>Tap to start sound</button><p>Browsers only play sound after a tap. This device will then follow the room.</p></div>",
+      "css": ":root{--cream:#f3ecdf;--paper:#fbf7ef;--rule:#ddd1bc;--rule-strong:#c9b99f;--charcoal:#2b2622;--ink-2:#5d534a;--walnut:#6b4528;--walnut-deep:#4b2f1b;--walnut-hi:#8a5c37;--amber:#e8a33d;--amber-dim:#b07f36;--deck:#24201c;--deck-ink:#e9e0d0;--font:'Archivo',ui-sans-serif,system-ui,sans-serif;--r-sm:6px;--r:10px;--ease:cubic-bezier(0.2,0.7,0.2,1);--t:180ms;--shadow-card:0 1px 0 rgb(255 255 255 / 0.6) inset,0 1px 2px rgb(43 38 34 / 0.08),0 8px 24px -12px rgb(43 38 34 / 0.25)}.ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid var(--rule-strong);border-radius:var(--r-sm);background:var(--paper);color:var(--charcoal);font:600 0.9375rem/1 var(--font);cursor:pointer;box-shadow:0 1px 0 rgb(255 255 255 / 0.7) inset,0 1px 1px rgb(43 38 34 / 0.08);transition:background-color var(--t) var(--ease),border-color var(--t) var(--ease),transform 120ms var(--ease)}.ds-btn:hover{background:#fff;border-color:var(--ink-2)}.ds-btn:active{transform:translateY(1px)}.ds-btn:focus-visible{outline:2px solid var(--walnut);outline-offset:2px}.ds-btn-primary{background:var(--walnut);color:var(--paper);border-color:var(--walnut-deep);box-shadow:0 1px 0 rgb(255 255 255 / 0.18) inset,0 2px 0 var(--walnut-deep)}.ds-btn-primary:hover{background:var(--walnut-hi);border-color:var(--walnut-deep)}.ds-start{display:grid;justify-items:center;gap:10px;text-align:center;font-family:var(--font);color:var(--ink-2)}.ds-start p{margin:0}.ds-start-btn{min-height:72px;width:min(100%,420px);font-size:1.25rem;gap:12px;border-radius:var(--r)}"
+    },
+    {
+      "name": "Chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Pill toggle for repeat, shuffle and EQ presets.",
+      "html": "<div style=\"display:flex;gap:6px\"><button class=\"ds-chip\" aria-pressed=\"true\">Flat</button><button class=\"ds-chip\" aria-pressed=\"false\">Warm</button></div>",
+      "css": ":root{--cream:#f3ecdf;--paper:#fbf7ef;--rule:#ddd1bc;--rule-strong:#c9b99f;--charcoal:#2b2622;--ink-2:#5d534a;--walnut:#6b4528;--walnut-deep:#4b2f1b;--walnut-hi:#8a5c37;--amber:#e8a33d;--amber-dim:#b07f36;--deck:#24201c;--deck-ink:#e9e0d0;--font:'Archivo',ui-sans-serif,system-ui,sans-serif;--r-sm:6px;--r:10px;--ease:cubic-bezier(0.2,0.7,0.2,1);--t:180ms;--shadow-card:0 1px 0 rgb(255 255 255 / 0.6) inset,0 1px 2px rgb(43 38 34 / 0.08),0 8px 24px -12px rgb(43 38 34 / 0.25)}.ds-chip{display:inline-flex;align-items:center;min-height:32px;padding:0 12px;border:1px solid var(--rule-strong);border-radius:999px;background:transparent;color:var(--ink-2);font:500 0.8125rem/1 var(--font);cursor:pointer;transition:all var(--t) var(--ease)}.ds-chip:hover{color:var(--charcoal);border-color:var(--ink-2)}.ds-chip:focus-visible{outline:2px solid var(--walnut);outline-offset:2px}.ds-chip[aria-pressed=true]{background:var(--charcoal);border-color:var(--charcoal);color:var(--paper)}"
+    },
+    {
+      "name": "Text Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "White field with a warm border.",
+      "html": "<input class=\"ds-input\" placeholder=\"Paste a YouTube or audio link\">",
+      "css": ":root{--cream:#f3ecdf;--paper:#fbf7ef;--rule:#ddd1bc;--rule-strong:#c9b99f;--charcoal:#2b2622;--ink-2:#5d534a;--walnut:#6b4528;--walnut-deep:#4b2f1b;--walnut-hi:#8a5c37;--amber:#e8a33d;--amber-dim:#b07f36;--deck:#24201c;--deck-ink:#e9e0d0;--font:'Archivo',ui-sans-serif,system-ui,sans-serif;--r-sm:6px;--r:10px;--ease:cubic-bezier(0.2,0.7,0.2,1);--t:180ms;--shadow-card:0 1px 0 rgb(255 255 255 / 0.6) inset,0 1px 2px rgb(43 38 34 / 0.08),0 8px 24px -12px rgb(43 38 34 / 0.25)}.ds-input{min-height:44px;width:100%;padding:0 12px;border:1px solid var(--rule-strong);border-radius:var(--r-sm);background:#fff;color:var(--charcoal);font:400 1rem var(--font);transition:border-color var(--t) var(--ease)}.ds-input:hover{border-color:var(--ink-2)}.ds-input:focus-visible{outline:2px solid var(--walnut);outline-offset:2px}.ds-input::placeholder{color:var(--ink-2)}"
+    },
+    {
+      "name": "Tabs",
+      "kind": "nav",
+      "refersTo": "tab",
+      "description": "One-row text tabs on a rule baseline.",
+      "html": "<div class=\"ds-tabs\" role=\"tablist\"><button class=\"ds-tab\" role=\"tab\" aria-selected=\"true\">Speaker</button><button class=\"ds-tab\" role=\"tab\" aria-selected=\"false\">Room</button><button class=\"ds-tab\" role=\"tab\" aria-selected=\"false\">Calibrate</button><button class=\"ds-tab\" role=\"tab\" aria-selected=\"false\">Diagnostics</button></div>",
+      "css": ":root{--cream:#f3ecdf;--paper:#fbf7ef;--rule:#ddd1bc;--rule-strong:#c9b99f;--charcoal:#2b2622;--ink-2:#5d534a;--walnut:#6b4528;--walnut-deep:#4b2f1b;--walnut-hi:#8a5c37;--amber:#e8a33d;--amber-dim:#b07f36;--deck:#24201c;--deck-ink:#e9e0d0;--font:'Archivo',ui-sans-serif,system-ui,sans-serif;--r-sm:6px;--r:10px;--ease:cubic-bezier(0.2,0.7,0.2,1);--t:180ms;--shadow-card:0 1px 0 rgb(255 255 255 / 0.6) inset,0 1px 2px rgb(43 38 34 / 0.08),0 8px 24px -12px rgb(43 38 34 / 0.25)}.ds-tabs{display:flex;gap:4px;border-bottom:1px solid var(--rule);overflow-x:auto}.ds-tab{flex:none;padding:10px 12px 12px;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;background:none;color:var(--ink-2);font:600 0.9375rem var(--font);cursor:pointer;transition:color var(--t) var(--ease),border-color var(--t) var(--ease)}.ds-tab:hover{color:var(--charcoal)}.ds-tab:focus-visible{outline:2px solid var(--walnut);outline-offset:2px}.ds-tab[aria-selected=true]{color:var(--charcoal);border-bottom-color:var(--charcoal)}"
+    },
+    {
+      "name": "J-card",
+      "kind": "card",
+      "refersTo": "jcard-spine",
+      "description": "Paper card with a charcoal spine carrying the room code.",
+      "html": "<section class=\"ds-jcard\"><div class=\"ds-spine\"><span>2TH8ZT</span></div><div class=\"ds-jbody\"><h1>Press play to start the tape</h1><p>Tracklist, 2 tracks</p></div></section>",
+      "css": ":root{--cream:#f3ecdf;--paper:#fbf7ef;--rule:#ddd1bc;--rule-strong:#c9b99f;--charcoal:#2b2622;--ink-2:#5d534a;--walnut:#6b4528;--walnut-deep:#4b2f1b;--walnut-hi:#8a5c37;--amber:#e8a33d;--amber-dim:#b07f36;--deck:#24201c;--deck-ink:#e9e0d0;--font:'Archivo',ui-sans-serif,system-ui,sans-serif;--r-sm:6px;--r:10px;--ease:cubic-bezier(0.2,0.7,0.2,1);--t:180ms;--shadow-card:0 1px 0 rgb(255 255 255 / 0.6) inset,0 1px 2px rgb(43 38 34 / 0.08),0 8px 24px -12px rgb(43 38 34 / 0.25)}.ds-jcard{display:grid;grid-template-columns:44px 1fr;min-height:200px;background:var(--paper);border-radius:var(--r);box-shadow:var(--shadow-card);overflow:hidden;font-family:var(--font);color:var(--charcoal)}.ds-spine{display:grid;place-items:center;background:var(--charcoal);color:var(--paper);border-right:1px solid #000;box-shadow:inset -6px 0 8px -6px rgb(0 0 0 / 0.6)}.ds-spine span{writing-mode:vertical-rl;transform:rotate(180deg);font-weight:750;font-stretch:120%;letter-spacing:0.3em;font-size:0.9375rem;white-space:nowrap}.ds-jbody{padding:20px;display:grid;gap:8px;align-content:start}.ds-jbody h1{margin:0;font-size:1.6rem;font-weight:700;font-stretch:112%;letter-spacing:-0.01em;line-height:1.15}.ds-jbody p{margin:0;color:var(--ink-2)}"
+    },
+    {
+      "name": "Deck Strip",
+      "kind": "custom",
+      "refersTo": "counter",
+      "description": "Walnut-cheeked transport strip with keys, amber counter and lamp.",
+      "html": "<header class=\"ds-deck\"><div class=\"ds-cheek\"></div><div class=\"ds-deck-panel\"><div class=\"ds-keys\"><button class=\"ds-tbtn ds-tbtn-main\" aria-label=\"Play\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 20 20\" aria-hidden=\"true\"><path d=\"M7 4.5v11l9-5.5z\" fill=\"currentColor\"/></svg></button></div><div class=\"ds-counter\"><span>1:24</span><span class=\"ds-dim\">/</span><span class=\"ds-dim ds-dur\">3:32</span></div><span class=\"ds-lamp\"><span class=\"ds-dot\"></span>In sync</span></div><div class=\"ds-cheek\"></div></header>",
+      "css": ":root{--cream:#f3ecdf;--paper:#fbf7ef;--rule:#ddd1bc;--rule-strong:#c9b99f;--charcoal:#2b2622;--ink-2:#5d534a;--walnut:#6b4528;--walnut-deep:#4b2f1b;--walnut-hi:#8a5c37;--amber:#e8a33d;--amber-dim:#b07f36;--deck:#24201c;--deck-ink:#e9e0d0;--font:'Archivo',ui-sans-serif,system-ui,sans-serif;--r-sm:6px;--r:10px;--ease:cubic-bezier(0.2,0.7,0.2,1);--t:180ms;--shadow-card:0 1px 0 rgb(255 255 255 / 0.6) inset,0 1px 2px rgb(43 38 34 / 0.08),0 8px 24px -12px rgb(43 38 34 / 0.25)}.ds-deck{display:grid;grid-template-columns:28px 1fr 28px;background:var(--deck);color:var(--deck-ink);font-family:var(--font);box-shadow:0 2px 0 #14110f,0 8px 18px -10px rgb(0 0 0 / 0.6)}.ds-cheek{background:linear-gradient(90deg,var(--walnut-deep),var(--walnut) 50%,var(--walnut-deep))}.ds-deck-panel{display:flex;align-items:center;gap:20px;padding:14px 20px}.ds-tbtn{display:grid;place-items:center;width:44px;height:44px;border:1px solid #0f0d0b;border-radius:var(--r-sm);background:linear-gradient(#3a342e,#2a2520);color:var(--deck-ink);cursor:pointer;box-shadow:0 1px 0 rgb(255 255 255 / 0.1) inset,0 2px 0 #0f0d0b;transition:transform 100ms var(--ease),box-shadow 100ms var(--ease)}.ds-tbtn:hover{background:linear-gradient(#453e37,#322c26)}.ds-tbtn:active{transform:translateY(2px);box-shadow:0 1px 0 rgb(255 255 255 / 0.06) inset,0 0 0 #0f0d0b}.ds-tbtn:focus-visible{outline:2px solid var(--deck-ink);outline-offset:2px}.ds-tbtn-main{width:56px}.ds-counter{display:flex;align-items:baseline;gap:8px;padding:4px 10px;border-radius:4px;background:#15120f;box-shadow:inset 0 1px 3px rgb(0 0 0 / 0.7);color:var(--amber);font-size:1.375rem;font-weight:600;font-stretch:90%;letter-spacing:0.04em;font-variant-numeric:tabular-nums}.ds-dim{color:var(--amber-dim)}.ds-dur{font-size:1rem}.ds-lamp{margin-left:auto;display:inline-flex;align-items:center;gap:8px;font-size:0.8125rem;font-weight:600}.ds-dot{width:9px;height:9px;border-radius:50%;background:var(--amber);box-shadow:0 0 6px 1px rgb(232 163 61 / 0.6)}"
+    },
+    {
+      "name": "Knob",
+      "kind": "custom",
+      "refersTo": "",
+      "description": "Knurled dial with a walnut value arc; a slider for volume, offset, balance and EQ.",
+      "html": "<div class=\"ds-knob\"><div class=\"ds-dial\" role=\"slider\" tabindex=\"0\" aria-label=\"Volume\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"80\"><svg viewBox=\"0 0 100 100\" aria-hidden=\"true\"><path d=\"M18.9 81.1A44 44 0 1 1 81.1 81.1\" class=\"ds-track\"/><path d=\"M18.9 81.1A44 44 0 1 1 93.1 59.2\" class=\"ds-val\"/></svg><div class=\"ds-cap\" style=\"transform:rotate(81deg)\"><span class=\"ds-ptr\"></span></div></div><div class=\"ds-klabel\">Volume</div><output class=\"ds-kread\">80%</output></div>",
+      "css": ":root{--cream:#f3ecdf;--paper:#fbf7ef;--rule:#ddd1bc;--rule-strong:#c9b99f;--charcoal:#2b2622;--ink-2:#5d534a;--walnut:#6b4528;--walnut-deep:#4b2f1b;--walnut-hi:#8a5c37;--amber:#e8a33d;--amber-dim:#b07f36;--deck:#24201c;--deck-ink:#e9e0d0;--font:'Archivo',ui-sans-serif,system-ui,sans-serif;--r-sm:6px;--r:10px;--ease:cubic-bezier(0.2,0.7,0.2,1);--t:180ms;--shadow-card:0 1px 0 rgb(255 255 255 / 0.6) inset,0 1px 2px rgb(43 38 34 / 0.08),0 8px 24px -12px rgb(43 38 34 / 0.25)}.ds-knob{display:grid;justify-items:center;gap:2px;width:max-content;font-family:var(--font);color:var(--charcoal)}.ds-dial{position:relative;width:88px;height:88px;border-radius:50%;cursor:ns-resize}.ds-dial:focus-visible{outline:2px solid var(--walnut);outline-offset:2px}.ds-dial svg{position:absolute;inset:0;overflow:visible}.ds-track,.ds-val{fill:none;stroke-width:3;stroke-linecap:round}.ds-track{stroke:var(--rule)}.ds-val{stroke:var(--walnut)}.ds-cap{position:absolute;inset:16%;border-radius:50%;background:radial-gradient(circle at 50% 38%,#4a423b 0 46%,transparent 47%),repeating-conic-gradient(#3a332d 0 4deg,#1f1b18 4deg 8deg);box-shadow:0 0 0 1px #14110f,0 3px 6px rgb(43 38 34 / 0.35),inset 0 1px 0 rgb(255 255 255 / 0.12)}.ds-ptr{position:absolute;left:calc(50% - 1.5px);top:9%;width:3px;height:26%;border-radius:2px;background:var(--paper)}.ds-klabel{font-size:0.8125rem;font-weight:600;margin-top:4px}.ds-kread{font-size:0.8125rem;color:var(--ink-2);font-variant-numeric:tabular-nums}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Mixtape J-card",
+    "overview": "Every screen is a cassette and the deck that plays it. The page is cream card stock; content sits on paper-white J-cards and panels with a dark charcoal spine down the left edge, printed sideways with the room code the way a tape spine carries its title. Above it, a sticky walnut-cheeked transport strip is the hardware: dark lacquer, chunky keys with real travel, and an amber tape counter in a recessed window. The paper half is quiet and legible; the hardware half is tactile and warm.\n\nDensity is moderate and calm: one sans family, a small type ramp, thin warm rules for structure, and soft ambient depth rather than borders. Ornament is earned by function: knurled knobs are the real volume, balance and EQ controls; the segmented meter shows real output; the lamp reports real sync state. Amber is reserved for what is live. Motion is short (180 ms) and restrained, and drops to near-instant under reduced motion.",
+    "keyCharacteristics": [
+      "Cream card stock, paper-white cards, charcoal ink; walnut for action, amber only for live signal.",
+      "A walnut-cheeked dark transport strip pinned to the top of every room screen.",
+      "J-cards with a 44px charcoal spine carrying the room code in vertical, wide-tracked type.",
+      "Knurled dark knobs with a walnut value arc on a warm track.",
+      "One variable family (Archivo) doing all the work through weight and width."
+    ],
+    "rules": [
+      {
+        "name": "The Amber Is Live Rule",
+        "body": "Amber appears only on things reporting live state (counter, lamp, meter, seek, the playing track). It is never a button, link or decoration colour; actions are walnut.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two Halves Rule",
+        "body": "Paper surfaces take charcoal ink and walnut actions; deck surfaces take deck ink and amber readouts. Don't carry deck colours onto paper or paper colours onto the deck.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tabular Numbers Rule",
+        "body": "Every changing number (times, percentages, ms offsets, device counts) uses tabular figures so readouts don't jitter.",
+        "section": "typography"
+      },
+      {
+        "name": "The Width Not Weight Rule",
+        "body": "Hierarchy comes from weight plus Archivo's width axis, not from additional families or all-caps labels. Wide tracking is reserved for the room code.",
+        "section": "typography"
+      },
+      {
+        "name": "The Key Travel Rule",
+        "body": "A hard bottom edge exists only on pressable keys, and it must collapse on press. It is never a static decoration on cards or panels.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do keep amber (#e8a33d) for live readouts only: counter, lamp, meter, seek, the playing track dot.",
+      "Do use walnut (#6b4528) for every primary action and for focus rings (2px, 2px offset).",
+      "Do put the room code on the J-card spine in vertical wide-tracked type.",
+      "Do give every status a text label next to its lamp or colour.",
+      "Do use tabular figures for all changing numbers.",
+      "Do keep transitions at 180ms with cubic-bezier(0.2, 0.7, 0.2, 1), and collapse them under reduced motion.",
+      "Do use real knobs for continuous audio controls (volume, offset, balance, EQ) and keep their slider semantics."
+    ],
+    "donts": [
+      "Don't use amber for buttons, links or decoration.",
+      "Don't add borders around cards; separate them with the card-lift shadow on cream.",
+      "Don't put a hard bottom edge on anything that can't be pressed.",
+      "Don't introduce a second type family or uppercase tracked labels above headings.",
+      "Don't let the tabs wrap to two rows; tighten padding instead.",
+      "Don't make it look like a generic dashboard: no cold greys, no blue accents, no flat white page."
+    ]
+  }
+}
