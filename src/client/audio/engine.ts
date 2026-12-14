@@ -9,7 +9,7 @@ export class AudioEngine {
 
   constructor() {
     this.ctx = new AudioContext({ latencyHint: "playback" });
-    this.input = new GainNode(this.ctx, { channelCount: 2, channelCountMode: "explicit" });
+    this.input = new GainNode(this.ctx); // "max" channel mode: a 5.1 source stays 6 channels for discrete routing
     this.out = new GainNode(this.ctx);
     this.master = new GainNode(this.ctx, { gain: 0.8 });
     this.analyser = new AnalyserNode(this.ctx, { fftSize: 1024, smoothingTimeConstant: 0.6 });
