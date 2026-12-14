@@ -604,7 +604,7 @@ input[type="range"] {
 .deck-panel {
   display: grid;
   grid-template-columns: auto 1fr auto;
-  grid-template-areas: "brand transport status" "counter counter counter";
+  grid-template-areas: "brand transport transport" "counter counter status";
   gap: 10px 16px;
   align-items: center;
   padding: max(10px, env(safe-area-inset-top)) 12px 12px;
@@ -1077,10 +1077,9 @@ button.track-title:hover {
 /* ---------- desk: tabs ---------- */
 .tabs {
   display: flex;
+  flex-wrap: wrap;
   gap: 4px;
   margin: -4px -4px 16px;
-  overflow-x: auto;
-  scrollbar-width: none;
   border-bottom: 1px solid var(--rule);
 }
 .tab {
@@ -1356,4 +1355,31 @@ button.track-title:hover {
 
 .stack > .btn {
   justify-self: start;
+}
+
+@media (max-width: 359px) {
+  .transport {
+    gap: 4px;
+  }
+  .tbtn {
+    width: 40px;
+  }
+  .tbtn-main {
+    width: 48px;
+  }
+  .deck-panel {
+    padding-inline: 8px;
+    column-gap: 10px;
+  }
+  .share-row {
+    grid-template-columns: 88px minmax(0, 1fr);
+    gap: 12px;
+  }
+  .qr {
+    width: 88px;
+    height: 88px;
+  }
+  .share-code {
+    font-size: 1.375rem;
+  }
 }

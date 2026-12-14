@@ -143,7 +143,7 @@ function AddMedia({ client }: { client: RoomClient }) {
     if (yt) {
       setBusy(true);
       // YouTube's public oEmbed endpoint gives the title without an API key; fall back to the id.
-      const title = await fetch(`https://www.youtube.com/oembed?format=json&url=${encodeURIComponent(`https://www.youtube.com/watch?v=${yt}`)}`)
+      const title = await fetch(`https://www.youtube.com/oembed?format=json&url=${encodeURIComponent(`https://www.youtube.com/watch?v=${yt}`)}`, { signal: AbortSignal.timeout(4000) })
         .then((r) => (r.ok ? r.json() : null))
         .then((j: { title?: string } | null) => j?.title?.slice(0, 200))
         .catch(() => undefined);
