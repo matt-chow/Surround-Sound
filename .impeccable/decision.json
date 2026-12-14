@@ -1,0 +1,53 @@
+{
+  "title": "Choose the visual world for Surround Sound",
+  "question": "Your brief pins the materials (cream, walnut, charcoal, amber, knobs, meters). The roll picked how they come together: the Mixtape J-card. Keep it, take my pick, or re-roll.",
+  "options": [
+    {
+      "id": "assigned", "kind": "assigned", "label": "Mixtape J-card", "kicker": "THE ROLL",
+      "lineage": "1980s hand-made cassette J-cards and the deck that plays them",
+      "thesis": "The queue is a mixtape made together: the room is the tape, every device a copy, and the deck keeps them in step.",
+      "palette": ["#f3ecdf", "#2b2622", "#6b4528", "#e8a33d", "#b9ad97"],
+      "materials": ["cream card stock with ruled lines", "walnut deck cheeks", "amber LED tape counter", "knurled knobs"],
+      "viewport": "Host: a walnut-cheeked deck strip on top (transport, amber position counter, sync lamp), below it the queue set as a J-card tracklist on ruled cream lines with run times in tabular figures, and the room code printed on the card's spine. Devices list sits beside as the card's insert. Listener: one big 'Tap to start sound' then a volume knob and channel selector.",
+      "risk": "Ruled-card lines can drift into costume if they show up anywhere other than the queue.",
+      "raised": [
+        {"from": "challenger-datamatics", "raise": "Every measurement (ms, RTT, drift, run time) in tabular figures aligned in columns; no numbers in prose."},
+        {"from": "challenger-wayfinding", "raise": "Small screens collapse the listener view to the single next decision: start sound, then volume."},
+        {"from": "challenger-saville", "raise": "Nothing labelled twice: a channel shows once, as its letter code on the device row."}
+      ]
+    },
+    {
+      "id": "model-pick", "kind": "pick", "label": "Receiver faceplate", "kicker": "IMPECCABLE’S PICK",
+      "lineage": "1970s stereo receivers",
+      "thesis": "The app is the front panel of one shared receiver: tuning-dial strip of devices, VU meters, big volume knob.",
+      "palette": ["#f3ecdf", "#2b2622", "#5a3a22", "#e8a33d"],
+      "materials": ["brushed panel", "walnut case", "backlit dial glass"],
+      "viewport": "A wide faceplate band: dial scale with each device as a station marker, twin VU meters, transport; the queue below as plain list.",
+      "risk": "The literal reading of the brief and where most runs land; the panel can become a costume of the instrument."
+    },
+    {
+      "id": "challenger-datamatics", "kind": "challenger", "catalogId": "ikeda-datamatics", "label": "Datamatics field",
+      "verdict": "declined", "lineage": "Ryoji Ikeda data installations", "palette": ["#000000", "#ffffff"], "materials": ["hairline bars", "mono numerics"],
+      "case": "Pure black and white contradicts the pinned warm palette; guests wouldn't recognise it.", "kept": "Tabular numeric discipline."
+    },
+    {
+      "id": "challenger-wayfinding", "kind": "challenger", "catalogId": "wayfinding-cartography-signage-terminal-yellow-wayfinding", "label": "Airport signage",
+      "verdict": "declined", "lineage": "terminal yellow wayfinding", "palette": ["#ffcc00", "#000000"], "materials": ["sign bands"],
+      "case": "Clear, but yellow-and-black fights the pinned walnut and cream.", "kept": "Collapse to the single next decision on small screens."
+    },
+    {
+      "id": "challenger-saville", "kind": "challenger", "catalogId": "brand-identity-canon-saville-catalog-sleeve", "label": "Factory catalog sleeve",
+      "verdict": "declined", "lineage": "Factory Records sleeves", "palette": ["#111111", "#ffffff"], "materials": ["matte black", "colour code strips"],
+      "case": "Coded labels would confuse guests joining for the first time.", "kept": "Nothing labelled twice."
+    }
+  ],
+  "reroll": {"registers": ["safer", "bolder"]},
+  "canon": true,
+  "canonCard": {
+    "kind": "canon", "label": "The category standard",
+    "thesis": "A clean music-app control screen (Sonos / Spotify Connect style), done well.",
+    "palette": ["#ffffff", "#111111", "#1db954"], "materials": ["flat cards", "album art"],
+    "viewport": "Now-playing card, queue list, speakers list with sliders.",
+    "risk": "Ignores the warm Hi-Fi look you asked for."
+  }
+}
