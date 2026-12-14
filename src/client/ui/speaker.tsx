@@ -38,7 +38,7 @@ export function SpeakerPanel({ client, snap }: { client: RoomClient; snap: Snaps
 
       <fieldset className="eq" disabled={dspOff}>
         <legend>Tone</legend>
-        {dspOff && <p className="muted small">EQ and balance aren't available for YouTube or links that block cross-origin audio.</p>}
+        {dspOff && <p className="muted small">EQ and balance aren't available for YouTube or for sites that block audio processing.</p>}
         <div className="preset-row" role="group" aria-label="EQ presets">
           {Object.keys(EQ_PRESETS).map((k) => (
             <button key={k} className="chip" aria-pressed={prefs.preset === k} onClick={() => client.setPrefs({ eq: EQ_PRESETS[k], preset: k })}>

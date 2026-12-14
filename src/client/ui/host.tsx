@@ -168,7 +168,7 @@ function AddMedia({ client }: { client: RoomClient }) {
     const title = decodeURIComponent(u.pathname.split("/").pop() || u.host).replace(/\.[a-z0-9]{2,4}$/i, "") || u.host;
     client.send({ t: "queue.add", title: title.slice(0, 200), media: { kind: "url", url: u.href } });
     setUrl("");
-    if (!p.cors) setMsg({ tone: "warn", text: "Added. The server doesn't allow cross-origin reads, so this plays without channels, EQ or the tightest sync." });
+    if (!p.cors) setMsg({ tone: "warn", text: "Added. This site blocks audio processing, so it plays as a full mix without EQ and with looser sync." });
   };
 
   const addFile = async (f: File) => {

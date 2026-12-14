@@ -109,8 +109,8 @@ export function RoomScreen({ client, snap, onLeave }: { client: RoomClient; snap
           <div className="tabs" role="tablist" aria-label="Settings sections">
             {(
               [
-                me.output && ["speaker", "Your speaker"],
-                ["sound", isHost ? "Room sound" : "Room"],
+                me.output && ["speaker", isHost ? "Speaker" : "Your speaker"],
+                ["sound", "Room"],
                 isHost && ["calibrate", "Calibrate"],
                 ["diag", "Diagnostics"],
               ].filter(Boolean) as [typeof tab, string][]

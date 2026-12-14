@@ -28,7 +28,7 @@
   --walnut-deep: #4b2f1b;
   --walnut-hi: #8a5c37;
   --amber: #e8a33d;
-  --amber-dim: #7a5a2a;
+  --amber-dim: #b07f36;
   --brick: #a1371f;
   --deck: #24201c;
   --deck-2: #332d28;
@@ -302,7 +302,7 @@ select:disabled {
   cursor: not-allowed;
 }
 input::placeholder {
-  color: #8c8174;
+  color: var(--ink-2);
 }
 input[type="range"] {
   width: 100%;
@@ -526,7 +526,7 @@ input[type="range"] {
   margin: 0 auto;
   padding: 16px;
   grid-template-columns: minmax(0, 1fr);
-  grid-template-areas: "tape" "desk" "side";
+  grid-template-areas: "tape" "side" "desk";
 }
 .room[data-role="listener"] .room-grid {
   grid-template-areas: "desk" "tape" "side";
@@ -593,7 +593,6 @@ input[type="range"] {
 }
 .deck-cheek {
   background:
-    repeating-linear-gradient(176deg, rgb(255 255 255 / 0.05) 0 2px, transparent 2px 7px),
     linear-gradient(90deg, var(--walnut-deep), var(--walnut) 50%, var(--walnut-deep));
 }
 @media (min-width: 900px) {
@@ -966,10 +965,7 @@ button.track-title:hover {
 }
 @media (max-width: 639px) {
   .track:has(.track-actions) {
-    grid-template-columns: 2rem minmax(0, 1fr) auto;
-  }
-  .track-time {
-    display: none;
+    grid-template-columns: 2rem minmax(0, 1fr) auto auto;
   }
   .track-actions .ibtn {
     width: 32px;
@@ -1077,10 +1073,11 @@ button.track-title:hover {
 /* ---------- desk: tabs ---------- */
 .tabs {
   display: flex;
-  flex-wrap: wrap;
   gap: 4px;
   margin: -4px -4px 16px;
   border-bottom: 1px solid var(--rule);
+  overflow-x: auto;
+  scrollbar-width: thin;
 }
 .tab {
   flex: none;
@@ -1381,5 +1378,39 @@ button.track-title:hover {
   }
   .share-code {
     font-size: 1.375rem;
+  }
+}
+
+@media (max-width: 639px) {
+  .tab {
+    padding: 10px 8px 12px;
+    font-size: 0.875rem;
+  }
+}
+@media (max-width: 399px) {
+  .tabs {
+    gap: 0;
+  }
+  .tab {
+    padding-inline: 6px;
+    font-size: 0.8125rem;
+  }
+  .field-inline {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.knob-side > .field {
+  justify-self: stretch;
+}
+@media (max-width: 399px) {
+  /* Title and run time on one line, the row's controls under them, so titles stay readable. */
+  .track:has(.track-actions) {
+    grid-template-columns: 2rem minmax(0, 1fr) auto;
+    row-gap: 0;
+  }
+  .track-actions {
+    grid-column: 2 / -1;
+    justify-self: end;
+    margin-top: -6px;
   }
 }

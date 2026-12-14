@@ -47,7 +47,8 @@ class Device {
   /** Resolves when pred(device) holds. */
   until(pred, ms = 5000) {
     return new Promise((resolve, reject) => {
-      const timer = setTimeout(() => reject(new Error("timed out waiting")), ms);
+      const where = new Error().stack?.split("\n")[3]?.trim();
+      const timer = setTimeout(() => reject(new Error(`timed out waiting ${where}`)), ms);
       const check = () => {
         if (!pred(this)) return false;
         clearTimeout(timer);
