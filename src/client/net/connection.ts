@@ -25,6 +25,8 @@ const KEEPALIVE_EVERY_MS = 30_000;
 const IDLE_DEAD_AFTER_MS = 75_000;
 /** Clock samples older than this are too drifted to start playback on. */
 const CLOCK_STALE_MS = 30_000;
+/** The Clock's sample window. */
+const CLOCK_SAMPLES = 24;
 
 /**
  * One WebSocket to the room with automatic reconnect (exponential backoff), a heartbeat that also
@@ -42,6 +44,7 @@ export class Connection {
   private lastPong = 0;
   private lastClockAt = 0;
   private active = false;
+  private refreshing = 0;
   private closedByUs = false;
 
   constructor(
@@ -58,9 +61,14 @@ export class Connection {
     if (this.ws?.readyState === WebSocket.OPEN) this.ws.send(JSON.stringify(msg));
   }
 
-  /** Re-measure the clock quickly: 8 pings 120 ms apart. */
-  burst() {
-    for (let i = 0; i < 8; i++) this.later(() => this.send({ t: "ping", t0: localNow() }), i * 120);
+  /** Re-measure the clock quickly: by default 8 pings 120 ms apart. */
+  burst(n = 8, gapMs = 120) {
+    for (let i = 0; i < n; i++) this.later(() => this.send({ t: "ping", t0: localNow() }), i * gapMs);
+  }
+
+  /** False while a stale clock is being re-measured; the player holds "ready" until it's true. */
+  get clockFresh() {
+    return this.refreshing <= 0;
   }
 
   /** Active rooms keep the clock measured; idle ones only keep the socket alive. */
@@ -68,8 +76,11 @@ export class Connection {
     if (on === this.active) return;
     this.active = on;
     if (!on) return;
-    if (localNow() - this.lastClockAt > CLOCK_STALE_MS) this.clock.reset(); // the player waits for 3 fresh samples
-    this.burst();
+    if (localNow() - this.lastClockAt <= CLOCK_STALE_MS) return this.burst();
+    // Stale after a long pause: replace the whole sample window (~1.2 s), keeping the old estimate
+    // meanwhile. Resetting instead would restart playback on 3 noisy samples and put devices out of step.
+    this.refreshing = CLOCK_SAMPLES;
+    this.burst(CLOCK_SAMPLES, 50);
   }
 
   close() {
@@ -100,6 +111,7 @@ export class Connection {
       if (m.t === "pong") {
         this.lastPong = this.lastClockAt = localNow();
         this.clock.add(m.t0, m.t1, this.lastPong);
+        this.refreshing--;
       }
       if (m.t === "welcome") {
         this.attempt = 0;

@@ -95,6 +95,13 @@ test("a local file is shared peer-to-peer and plays in step on both devices", as
 
   await host.page.getByRole("button", { name: "Pause" }).click();
   await expect(lis.page.locator(".lamp").first()).toHaveText("Paused");
+
+  // A pause long enough for the idle room to stop measuring clocks (30 s): resuming re-measures, then plays in step.
+  await host.page.waitForTimeout(31_000);
+  await host.page.getByRole("button", { name: "Play" }).click();
+  for (const p of [host.page, lis.page]) await expect(p.locator(".lamp").first()).toHaveText("In step", { timeout: 20_000 });
+  const [c, d] = await Promise.all([host.page.locator(".counter span").first().textContent(), lis.page.locator(".counter span").first().textContent()]);
+  expect(Math.abs(toSec(c!) - toSec(d!))).toBeLessThanOrEqual(1);
   expect(host.errors).toEqual([]);
   expect(lis.errors).toEqual([]);
 });

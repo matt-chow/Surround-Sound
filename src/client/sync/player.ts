@@ -155,17 +155,18 @@ export class SyncPlayer {
         a.pause();
         this.set({ phase: "loading" });
         await a.prepare(pb.position);
+        await this.clockReady(); // the room sets its start time once everyone is ready: be measured by then
         if (!current()) return;
         this.set({ phase: "ready", dsp: a.dsp, channels: a.channels });
         this.conn.send({ t: "ready", epoch });
         this.sendMeta(a);
       } else if (pb.status === "playing") {
         this.set({ phase: "loading" });
+        await this.clockReady(); // expectedAt needs the clock
         await a.prepare(Math.max(0, this.expectedAt(localNow() + 1500)));
         if (!current()) return;
         this.sendMeta(a);
-        await this.clockReady();
-        if (current()) this.startNow(a);
+        this.startNow(a);
       } else {
         a.pause();
         this.releaseWake();
@@ -245,7 +246,7 @@ export class SyncPlayer {
   private clockReady(): Promise<void> {
     return new Promise((resolve) => {
       const t0 = localNow();
-      const check = () => (this.conn.clock.synced || localNow() - t0 > 3000 ? resolve() : setTimeout(check, 100));
+      const check = () => ((this.conn.clock.synced && this.conn.clockFresh) || localNow() - t0 > 3000 ? resolve() : setTimeout(check, 50));
       check();
     });
   }
