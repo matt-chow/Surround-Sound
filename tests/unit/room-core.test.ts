@@ -261,3 +261,20 @@ describe("validation", () => {
     expect(youtubeId("https://evil.test/watch?v=dQw4w9WgXcQ")).toBeNull();
   });
 });
+
+describe("diagnostics flag", () => {
+  test("only the host turns it on; it clears when the host drops or hands over", () => {
+    const s = room(3);
+    expect(run(s, "d1", { t: "diag", on: true }).error?.code).toBe("not_host");
+    expect(run(s, "host", { t: "diag", on: true }).changed).toBe(true);
+    expect(s.diag).toBe(true);
+    expect(run(s, "host", { t: "diag", on: true }).changed).toBe(false);
+    disconnect(s, "host", T0 + 200);
+    expect(s.diag).toBeUndefined();
+    connect(s, "host", T0 + 300);
+    run(s, "host", { t: "diag", on: true });
+    run(s, "host", { t: "transfer", to: "d1" });
+    expect(s.diag).toBeUndefined();
+    expect(parseClientMessage('{"t":"diag","on":"yes"}')).toBeNull();
+  });
+});

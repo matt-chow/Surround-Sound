@@ -121,3 +121,13 @@ test("listener controls its own speaker; the host needs permission", async ({ br
 });
 
 const toSec = (s: string) => s.split(":").reduce((a, x) => a * 60 + Number(x), 0);
+
+test("speakers report diagnostics as soon as the host opens the table", async ({ browser }) => {
+  const host = await device(browser);
+  const code = await createRoom(host.page, "Host");
+  const lis = await device(browser);
+  await joinRoom(lis.page, code, "Den");
+  await host.page.getByRole("tab", { name: "Diagnostics" }).click();
+  // Under the 5 s report interval: the listener answered the host opening the table.
+  await expect(host.page.locator("table.diag tr", { hasText: "Den" })).toContainText(/\d+ ms/, { timeout: 3000 });
+});

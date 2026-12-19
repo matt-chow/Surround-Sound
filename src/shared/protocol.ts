@@ -104,6 +104,8 @@ export interface RoomView {
   settings: Settings;
   /** The role each device actually plays: its own choice, or the layout's assignment for "auto". */
   roles: Record<string, Role>;
+  /** The host has Diagnostics open: speakers send status reports only while this is set. */
+  diag?: boolean;
 }
 
 export interface Diag {
@@ -142,6 +144,7 @@ export type ClientMsg =
   | { t: "ended"; epoch: number }
   | { t: "meta"; itemId: string; durationSec: number }
   | { t: "status"; diag: Diag }
+  | { t: "diag"; on: boolean }
   | { t: "signal"; to: string; data: unknown }
   | { t: "tone"; kind: "click" | "ident"; target?: string }
   | { t: "calibrate"; order: string[] }
@@ -288,6 +291,8 @@ export function parseClientMessage(raw: string): ClientMsg | null {
       const diag = parseDiag(v.diag);
       return diag ? { t: "status", diag } : null;
     }
+    case "diag":
+      return bool(v.on) ? { t: "diag", on: v.on } : null;
     case "signal":
       return str(v.to, ID) && v.data !== undefined ? { t: "signal", to: v.to, data: v.data } : null;
     case "tone":

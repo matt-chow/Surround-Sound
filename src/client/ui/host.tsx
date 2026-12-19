@@ -1,5 +1,5 @@
 import qrcode from "qrcode-generator";
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { LAYOUT_ROLES, ROLES, youtubeId, type ChannelChoice, type Device, type Layout, type Role } from "../../shared/protocol";
 import { probeUrl } from "../media/factory";
 import type { RoomClient, Snapshot } from "../room";
@@ -417,6 +417,13 @@ export function Diagnostics({ client, snap }: { client: RoomClient; snap: Snapsh
   const room = snap.room!;
   const c = client.conn.clock;
   const p = snap.player;
+  // Speakers report only while the host is looking at this table.
+  const open = snap.conn === "open"; // the server clears the flag when the host drops, so re-send on reconnect
+  useEffect(() => {
+    if (!snap.isHost || !open) return;
+    client.send({ t: "diag", on: true });
+    return () => client.send({ t: "diag", on: false });
+  }, [client, snap.isHost, open]);
   const rows = room.devices.filter((d) => snap.isHost || d.id === client.session.deviceId).map((d) => {
     if (d.id === client.session.deviceId)
       return { d, diag: { rttMs: c.rtt, jitterMs: c.jitter, driftMs: p.driftMs, engine: p.engine ?? (d.output ? "idle" : "controller"), outputLatencyMs: Math.round(client.audio.ctx.outputLatency * 1000 || client.audio.ctx.baseLatency * 1000) || null, calConfidence: p.calConfidence, note: p.error, at: Date.now() } };

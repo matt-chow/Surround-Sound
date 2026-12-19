@@ -102,8 +102,8 @@ export function assignRoles(s: Pick<RoomState, "devices" | "settings">): Record<
 }
 
 export function view(s: RoomState): RoomView {
-  const { code, hostId, hostGraceUntil, devices, queue, playback, settings } = s;
-  return { code, hostId, hostGraceUntil, devices, queue, playback, settings, roles: assignRoles(s) };
+  const { code, hostId, hostGraceUntil, devices, queue, playback, settings, diag } = s;
+  return { code, hostId, hostGraceUntil, devices, queue, playback, settings, roles: assignRoles(s), diag };
 }
 
 export const currentPosition = (p: Playback, now: number) => (p.status === "playing" ? Math.max(0, p.position + (now - p.anchor) / 1000) : p.position);
@@ -176,6 +176,7 @@ function removeDevice(s: RoomState, id: string) {
 function transferHost(s: RoomState, to: string) {
   s.hostId = to;
   s.hostGraceUntil = undefined;
+  s.diag = undefined; // the new host hasn't opened Diagnostics
 }
 
 /** Earliest-joined connected device other than the current host. */
@@ -200,7 +201,10 @@ export function disconnect(s: RoomState, id: string, now: number): Outcome {
   if (!d) return out();
   d.connected = false;
   d.seenAt = now;
-  if (id === s.hostId) s.hostGraceUntil = now + HOST_GRACE_MS;
+  if (id === s.hostId) {
+    s.hostGraceUntil = now + HOST_GRACE_MS;
+    s.diag = undefined;
+  }
   maybeStart(s, now); // the room may have been waiting only on this device
   return out(true);
 }
@@ -236,8 +240,8 @@ export function nextAlarm(s: RoomState): number {
   return Math.min(...times);
 }
 
-const HOST_ONLY = new Set(["play", "pause", "seek", "next", "prev", "stop", "queue.add", "queue.remove", "queue.move", "settings", "transfer", "kick", "tone", "calibrate"]);
-const PASSIVE = new Set(["ping", "status", "meta", "signal", "ready"]);
+const HOST_ONLY = new Set(["play", "pause", "seek", "next", "prev", "stop", "queue.add", "queue.remove", "queue.move", "settings", "transfer", "kick", "tone", "calibrate", "diag"]);
+const PASSIVE = new Set(["ping", "status", "diag", "meta", "signal", "ready"]);
 
 export function handle(s: RoomState, from: string, msg: ClientMsg, now: number, newId: () => string): Outcome {
   const me = s.devices.find((d) => d.id === from);
@@ -372,6 +376,10 @@ export function handle(s: RoomState, from: string, msg: ClientMsg, now: number, 
       if (from !== s.hostId) o.direct.push({ to: s.hostId, msg: { t: "status", from, diag: msg.diag } });
       return o;
     }
+    case "diag":
+      if (!!s.diag === msg.on) return out();
+      s.diag = msg.on || undefined;
+      return out(true);
     case "signal": {
       const o = out();
       if (s.devices.some((d) => d.id === msg.to && d.connected)) o.direct.push({ to: msg.to, msg: { t: "signal", from, data: msg.data } });

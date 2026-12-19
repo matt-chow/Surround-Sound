@@ -61,7 +61,9 @@ export class SyncPlayer {
   }
 
   update(room: RoomView) {
+    const diagOpened = room.diag && !this.room?.diag;
     this.room = room;
+    if (diagOpened) this.report(); // fill the host's table now instead of in up to 5 s
     const me = this.me;
     if (!me) return;
     this.audio.setVolume(me.volume, me.muted);
@@ -217,7 +219,8 @@ export class SyncPlayer {
 
   private report() {
     const c = this.conn.clock;
-    if (this.conn.state !== "open") return;
+    // Reports only feed the host's Diagnostics table: each one is a billed Durable Object message.
+    if (this.conn.state !== "open" || !this.room?.diag || this.room.hostId === this.conn.session.deviceId) return;
     this.conn.send({
       t: "status",
       diag: {
