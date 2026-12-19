@@ -30,6 +30,7 @@ class Device {
         this.flush();
       };
       this.ws.onmessage = (e) => {
+        if (e.data === "ka") return void (this.keepalives = (this.keepalives ?? 0) + 1), this.flush();
         const m = JSON.parse(e.data);
         this.msgs.push(m);
         if (m.t === "welcome" || m.t === "room") this.room = m.room;
@@ -135,6 +136,14 @@ test("10-device room: capacity, permissions, sync start, clock, transfer", async
   await host.until((d) => d.room.devices.find((x) => x.id === a.session.deviceId).allowRemote);
   host.send({ t: "device", id: a.session.deviceId, patch: { volume: 0.1 } });
   await a.until((d) => d.room.devices.find((x) => x.id === a.session.deviceId).volume === 0.1);
+
+  // The idle keepalive is answered by auto-response: room code would have replied bad_message instead.
+  a.ws.send("ka");
+  await a.until((d) => d.keepalives === 1);
+
+  // The host's diag flag reaches every device.
+  host.send({ t: "diag", on: true });
+  await a.until((d) => d.room.diag === true);
 
   // Diagnostics go to the host.
   a.send({ t: "status", diag: { rttMs: 20, offsetMs: 3, jitterMs: 1, driftMs: 2, engine: "buffer", buffering: false, outputLatencyMs: 12, calConfidence: null } });

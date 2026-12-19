@@ -1,4 +1,4 @@
-import type { ClientMsg, RoomView, ServerMsg } from "../../shared/protocol";
+import { KEEPALIVE, type ClientMsg, type RoomView, type ServerMsg } from "../../shared/protocol";
 import { Clock, localNow } from "../sync/clock";
 
 export interface Session {
@@ -20,10 +20,16 @@ const FINAL: Record<number, string> = {
 
 const PING_EVERY_MS = 10_000;
 const DEAD_AFTER_MS = 25_000;
+/** Idle keepalive (see KEEPALIVE): often enough to stay under Cloudflare's 100 s idle-socket cutoff. */
+const KEEPALIVE_EVERY_MS = 30_000;
+const IDLE_DEAD_AFTER_MS = 75_000;
+/** Clock samples older than this are too drifted to start playback on. */
+const CLOCK_STALE_MS = 30_000;
 
 /**
  * One WebSocket to the room with automatic reconnect (exponential backoff), a heartbeat that also
- * feeds the clock estimate, and a fresh clock burst whenever the page wakes from background or sleep.
+ * feeds the clock estimate while active, and a fresh clock burst whenever the page wakes from background or sleep.
+ * Idle (nothing playing, host not calibrating or reading diagnostics), only the free keepalive is sent.
  */
 export class Connection {
   readonly clock = new Clock();
@@ -34,6 +40,8 @@ export class Connection {
   private attempt = 0;
   private timers: number[] = [];
   private lastPong = 0;
+  private lastClockAt = 0;
+  private active = false;
   private closedByUs = false;
 
   constructor(
@@ -55,6 +63,15 @@ export class Connection {
     for (let i = 0; i < 8; i++) this.later(() => this.send({ t: "ping", t0: localNow() }), i * 120);
   }
 
+  /** Active rooms keep the clock measured; idle ones only keep the socket alive. */
+  setActive(on: boolean) {
+    if (on === this.active) return;
+    this.active = on;
+    if (!on) return;
+    if (localNow() - this.lastClockAt > CLOCK_STALE_MS) this.clock.reset(); // the player waits for 3 fresh samples
+    this.burst();
+  }
+
   close() {
     this.closedByUs = true;
     document.removeEventListener("visibilitychange", this.onVisible);
@@ -70,6 +87,10 @@ export class Connection {
     this.ws = ws;
     ws.onopen = () => ws.send(JSON.stringify({ t: "hello", token: this.session.token } satisfies ClientMsg));
     ws.onmessage = (e) => {
+      if (e.data === KEEPALIVE) {
+        this.lastPong = localNow();
+        return;
+      }
       let m: ServerMsg;
       try {
         m = JSON.parse(e.data);
@@ -77,7 +98,7 @@ export class Connection {
         return;
       }
       if (m.t === "pong") {
-        this.lastPong = localNow();
+        this.lastPong = this.lastClockAt = localNow();
         this.clock.add(m.t0, m.t1, this.lastPong);
       }
       if (m.t === "welcome") {
@@ -106,11 +127,15 @@ export class Connection {
   }
 
   private heartbeat() {
-    this.later(() => {
-      if (localNow() - this.lastPong > DEAD_AFTER_MS) return this.ws?.close(); // half-open socket: force a reconnect
-      this.send({ t: "ping", t0: localNow() });
-      this.heartbeat();
-    }, PING_EVERY_MS);
+    this.later(
+      () => {
+        if (localNow() - this.lastPong > (this.active ? DEAD_AFTER_MS : IDLE_DEAD_AFTER_MS)) return this.ws?.close(); // half-open socket: force a reconnect
+        if (this.active) this.send({ t: "ping", t0: localNow() });
+        else if (this.ws?.readyState === WebSocket.OPEN) this.ws.send(KEEPALIVE);
+        this.heartbeat();
+      },
+      this.active ? PING_EVERY_MS : KEEPALIVE_EVERY_MS,
+    );
   }
 
   private onVisible = () => {

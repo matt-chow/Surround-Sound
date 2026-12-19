@@ -43,8 +43,8 @@ The name, colors and app manifest all come from `src/shared/brand.ts` (the build
 | Resource | Free allowance | How the app uses it |
 |---|---|---|
 | Worker requests | 100,000 / day | Room create/join/info calls. Static assets are served free and don't count. |
-| Durable Object requests | 100,000 / day | Each WebSocket message *to* a room counts: a clock ping every 10 s and a status report every 5 s per device, plus control actions. A full 10-device room uses about 11k per hour, so roughly 9 room-hours of a full room per day. |
-| Durable Object duration | 13,000 GB-s / day | WebSocket hibernation is used, so idle rooms aren't billed for duration. |
+| Durable Object requests | 100,000 / day | Each WebSocket message *to* a room counts (Cloudflare bills them at 20:1; its docs don't say if that holds on Free). While something plays or the host has Calibrate or Diagnostics open, each device sends a clock ping every 10 s: a full 10-device room sends about 3,600 an hour, so at least 27 room-hours a day at 1:1. Diagnostics adds a status report every 5 s per speaker. Idle, each device sends only a 30 s keepalive that the room answers by auto-response; whether Cloudflare counts those as requests is undocumented. |
+| Durable Object duration | 13,000 GB-s / day | WebSocket hibernation is used: a room isn't billed while it waits between messages. |
 | SQLite storage | 5 GB | A few KB per room; deleted when the room expires. |
 
 When a quota runs out, the Worker returns `over_quota` and the app shows "The free service limit for today was reached. Try again later." No paid resources are configured, and none can be reached from this config.

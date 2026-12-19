@@ -10,6 +10,8 @@ export const CODE_ALPHABET = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
 export const CODE_LENGTH = 6;
 /** Largest local file shared peer-to-peer. Receivers also hold it in memory, so keep phones in mind. */
 export const MAX_P2P_BYTES = 150 * 1024 * 1024;
+/** Idle socket keepalive. The Durable Object echoes it by auto-response, without waking or running room code. */
+export const KEEPALIVE = "ka";
 
 export type Mode = "physical" | "remote";
 /** wait: everyone buffers together (start, seek, stalls). independent: start on a short timer, stragglers catch up alone. */
@@ -104,7 +106,7 @@ export interface RoomView {
   settings: Settings;
   /** The role each device actually plays: its own choice, or the layout's assignment for "auto". */
   roles: Record<string, Role>;
-  /** The host has Diagnostics open: speakers send status reports only while this is set. */
+  /** The host has Diagnostics or Calibrate open: only then do idle speakers send status reports and keep their clocks measured. */
   diag?: boolean;
 }
 

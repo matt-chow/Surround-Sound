@@ -24,7 +24,7 @@
 | `src/shared/brand.ts` | Name and colors; the only place to rename the app. |
 | `src/worker/index.ts` | Routes `/api/*` and maps platform quota errors to a friendly `over_quota`. |
 | `src/worker/room.ts` | One Durable Object per room code. Uses WebSocket hibernation, persists state to SQLite storage, and uses an alarm for host grace and the 30-minute idle expiry (then `deleteAll`). |
-| `src/client/net/` | Reconnecting WebSocket with token auth, and the clock estimator (NTP-style pings, min-RTT filtering). |
+| `src/client/net/` | Reconnecting WebSocket with token auth, and the clock estimator (NTP-style pings, min-RTT filtering). Pings run only while something plays or the host calibrates or reads diagnostics; idle sockets send a keepalive the Durable Object auto-answers. |
 | `src/client/sync/` | `SyncPlayer`: turns the server's `{itemId, position, anchor}` into local playback. `drift.ts` holds the per-engine and per-mode correction policy. |
 | `src/client/media/` | Adapters behind one interface: `buffer` (decoded Web Audio, tightest), `element` (media element for CORS-blocked links), `youtube` (IFrame API), `p2p` (WebRTC chunked file transfer with SHA-256). |
 | `src/client/audio/` | `AudioEngine` graph: per-role mix matrix (`graph.ts`), EQ, balance, bass management, test tones, microphone calibration (`calibration.ts`). |
@@ -48,7 +48,7 @@
 5. Every 250 ms each device compares where it is with where it should be. That difference is **measured drift**:
    - small drift is corrected by nudging the playback rate (up to 0.3% for decoded audio);
    - large drift is corrected with a seek.
-   - Status goes to the host's Diagnostics every 5 s.
+   - Status goes to the host's Diagnostics every 5 s, only while the host has that tab open.
 
 Acoustic latency (`outputLatency`, Bluetooth, the speed of sound) is shown separately as an *estimate* and is never folded into the "In step" lamp.
 

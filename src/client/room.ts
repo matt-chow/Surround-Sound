@@ -195,6 +195,8 @@ export class RoomClient {
   private onRoom(room: RoomView) {
     const me = room.devices.find((d) => d.id === this.session.deviceId);
     this.emit({ room, me, isHost: room.hostId === this.session.deviceId });
+    // Before the player: a stale clock is reset here, and the player waits for fresh samples.
+    this.conn.setActive(!!room.diag || room.playback.status === "preparing" || room.playback.status === "playing");
     this.player.update(room);
     this.route();
     this.mediaSession(room);

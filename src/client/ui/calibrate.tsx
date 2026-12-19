@@ -2,13 +2,14 @@ import { useRef, useState } from "react";
 import { placementAdvice } from "../audio/calibration";
 import type { RoomClient, Snapshot } from "../room";
 import { fmtMs, Icon } from "./controls";
-import { ROLE_NAME } from "./host";
+import { ROLE_NAME, useHostWatch } from "./host";
 
 /** Host-side wizard: place speakers, listen to test clicks, optionally measure with a microphone. */
 export function Calibrate({ client, snap }: { client: RoomClient; snap: Snapshot }) {
   const room = snap.room!;
   const speakers = room.devices.filter((d) => d.output);
   const [step, setStep] = useState<1 | 2 | 3>(1);
+  useHostWatch(client, snap); // test clicks and chirps are scheduled on every speaker's clock: keep them fresh
   return (
     <div className="stack">
       <ol className="steps" aria-label="Calibration steps">

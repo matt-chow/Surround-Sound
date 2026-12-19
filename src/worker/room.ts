@@ -3,7 +3,7 @@
  * idle room costs no duration. All rules are in shared/room-core; this class is I/O only.
  */
 import { DurableObject } from "cloudflare:workers";
-import { parseClientMessage, type ServerMsg } from "../shared/protocol";
+import { KEEPALIVE, parseClientMessage, type ServerMsg } from "../shared/protocol";
 import { connect, disconnect, handle, join, newDevice, newRoom, nextAlarm, tick, view, type Outcome, type RoomState } from "../shared/room-core";
 
 const MAX_MSG_BYTES = 16 * 1024;
@@ -35,6 +35,7 @@ export class Room extends DurableObject<object> {
 
   constructor(ctx: DurableObjectState, env: object) {
     super(ctx, env);
+    ctx.setWebSocketAutoResponse(new WebSocketRequestResponsePair(KEEPALIVE, KEEPALIVE));
     ctx.blockConcurrencyWhile(async () => {
       this.state = await ctx.storage.get<RoomState>("room");
       if (!this.state) return;
