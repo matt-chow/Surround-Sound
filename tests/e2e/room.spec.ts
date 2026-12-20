@@ -135,7 +135,8 @@ test("speakers report diagnostics as soon as the host opens the table", async ({
   const code = await createRoom(host.page, "Host");
   const lis = await device(browser);
   await joinRoom(lis.page, code, "Den");
-  await host.page.getByRole("tab", { name: "Diagnostics" }).click();
+  await host.page.getByRole("tab", { name: "Tune" }).click();
+  await host.page.getByText("Diagnostics", { exact: true }).click();
   // Under the 5 s report interval: the listener answered the host opening the table.
-  await expect(host.page.locator("table.diag tr", { hasText: "Den" })).toContainText(/\d+ ms/, { timeout: 3000 });
+  await expect(host.page.locator("details table.diag tr", { hasText: "Den" })).toContainText(/\d+ ms/, { timeout: 3000 });
 });

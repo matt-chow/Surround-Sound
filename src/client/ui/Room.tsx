@@ -44,7 +44,7 @@ export function syncLamp(snap: Snapshot): { tone: LampTone; text: string } {
 
 export function RoomScreen({ client, snap, onLeave }: { client: RoomClient; snap: Snapshot; onLeave: () => void }) {
   const { room, me, isHost } = snap;
-  const [picked, setTab] = useState<"speaker" | "sound" | "calibrate" | "diag" | null>(null);
+  const [picked, setTab] = useState<"speaker" | "sound" | "tune" | null>(null);
   const fallback = me?.output ? "speaker" : "sound";
   const tab = picked === "speaker" && !me?.output ? fallback : (picked ?? fallback);
   const announce = useRef<HTMLDivElement>(null);
@@ -124,10 +124,9 @@ export function RoomScreen({ client, snap, onLeave }: { client: RoomClient; snap
           <div className="tabs" role="tablist" aria-label="Settings sections">
             {(
               [
-                me.output && ["speaker", "Speaker"],
+                me.output && ["speaker", "This device"],
                 ["sound", "Room"],
-                ["calibrate", "Calibrate"],
-                ["diag", "Diagnostics"],
+                ["tune", "Tune"],
               ].filter(Boolean) as [typeof tab, string][]
             ).map(([k, label]) => (
               <button key={k} role="tab" id={`tab-${k}`} aria-selected={tab === k} aria-controls={`pane-${k}`} className="tab" onClick={() => setTab(k)}>
@@ -138,8 +137,15 @@ export function RoomScreen({ client, snap, onLeave }: { client: RoomClient; snap
           <div role="tabpanel" id={`pane-${tab}`} aria-labelledby={`tab-${tab}`} className="tabpanel">
             {tab === "speaker" && me.output && <SpeakerPanel client={client} snap={snap} />}
             {tab === "sound" && <SoundSetup client={client} snap={snap} />}
-            {tab === "calibrate" && <Calibrate client={client} snap={snap} />}
-            {tab === "diag" && <Diagnostics client={client} snap={snap} />}
+            {tab === "tune" && (
+              <>
+                <Calibrate client={client} snap={snap} />
+                <details className="more">
+                  <summary>Diagnostics</summary>
+                  <Diagnostics client={client} snap={snap} />
+                </details>
+              </>
+            )}
           </div>
         </section>
         )}

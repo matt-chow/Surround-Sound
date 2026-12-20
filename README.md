@@ -74,9 +74,9 @@ These steps need real hardware, which the automated tests can't provide.
 2. Listeners: on two phones on the same Wi-Fi, scan the QR code and enter a name. Tap **Tap to start sound** on each.
 3. Host: add a direct MP3 link, or pick a local audio file with **File**, then press **Play**.
    - **Check:** every speaker's lamp shows "In step" within about 5 s.
-   - **Check:** Diagnostics lists each device's drift and round-trip time.
-4. Stand between two devices. A slap-back echo means an acoustic offset that the drift number doesn't include. Run **Calibrate → Listen**, then turn the late device's **Timing offset** knob until the clicks fuse.
-5. Optional: **Calibrate → Measure**, with the microphone, holding the host at the listening spot.
+   - **Check:** **Tune → Diagnostics** lists each device's drift and round-trip time.
+4. Stand between two devices. A slap-back echo means an acoustic offset that the drift number doesn't include. Run **Tune → Listen**, then turn the late device's **Timing offset** knob (under **More settings**) until the clicks fuse.
+5. Optional: **Tune → Measure**, with the microphone, holding the host at the listening spot.
 6. Set Room → layout to **Stereo** and confirm each phone's channel. Speech panned hard left should come only from the L device.
 7. Turn the host's Wi-Fi off for over 60 s. A listener should become host. Turn it back on and confirm the old host rejoins as a listener.
 8. Join an 11th device and confirm it's refused with "This room already has 10 devices."

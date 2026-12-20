@@ -379,33 +379,38 @@ export function SoundSetup({ client, snap }: { client: RoomClient; snap: Snapsho
                 ? "Every speaker plays the whole mix."
                 : `Speakers set to Automatic take ${LAYOUT_ROLES[st.layout].map((r) => ROLE_NAME[r].toLowerCase()).join(", ")} in join order.`}
           </p>
-          {hasSub && (
-            <label className="field">
-              <span>
-                Sub crossover <span className="num">{st.crossoverHz} Hz</span>
-              </span>
-              <input type="range" min={40} max={250} step={10} value={st.crossoverHz} onChange={(e) => set({ crossoverHz: Number(e.target.value) })} />
-            </label>
-          )}
-          <Segmented
-            label="When a speaker falls behind"
-            value={st.recovery}
-            onChange={(recovery) => set({ recovery })}
-            options={[
-              { value: "wait", label: "Everyone waits", hint: "Start and resume only when all speakers are ready." },
-              { value: "independent", label: "Keep playing", hint: "Slow speakers catch up on their own." },
-            ]}
-          />
-          <Segmented
-            label="Drift correction"
-            value={st.correction}
-            onChange={(correction) => set({ correction })}
-            options={[
-              { value: "smooth", label: "Smooth", hint: "Nudge playback speed; inaudible on music." },
-              { value: "snap", label: "Snap", hint: "Jump straight to the right spot." },
-            ]}
-          />
           <Toggle label="This device plays audio" hint="Off turns the host into a remote control." checked={me.output} onChange={(output) => client.editMe({ output })} />
+          <details className="more">
+            <summary>More settings</summary>
+            <div className="stack">
+              {hasSub && (
+                <label className="field">
+                  <span>
+                    Sub crossover <span className="num">{st.crossoverHz} Hz</span>
+                  </span>
+                  <input type="range" min={40} max={250} step={10} value={st.crossoverHz} onChange={(e) => set({ crossoverHz: Number(e.target.value) })} />
+                </label>
+              )}
+              <Segmented
+                label="When a speaker falls behind"
+                value={st.recovery}
+                onChange={(recovery) => set({ recovery })}
+                options={[
+                  { value: "wait", label: "Everyone waits", hint: "Start and resume only when all speakers are ready." },
+                  { value: "independent", label: "Keep playing", hint: "Slow speakers catch up on their own." },
+                ]}
+              />
+              <Segmented
+                label="Drift correction"
+                value={st.correction}
+                onChange={(correction) => set({ correction })}
+                options={[
+                  { value: "smooth", label: "Smooth", hint: "Nudge playback speed; inaudible on music." },
+                  { value: "snap", label: "Snap", hint: "Jump straight to the right spot." },
+                ]}
+              />
+            </div>
+          </details>
         </>
       )}
     </div>
@@ -427,7 +432,6 @@ export function Diagnostics({ client, snap }: { client: RoomClient; snap: Snapsh
   const room = snap.room!;
   const c = client.conn.clock;
   const p = snap.player;
-  useHostWatch(client, snap);
   const rows = room.devices.filter((d) => snap.isHost || d.id === client.session.deviceId).map((d) => {
     if (d.id === client.session.deviceId)
       return { d, diag: { rttMs: c.rtt, jitterMs: c.jitter, driftMs: p.driftMs, engine: p.engine ?? (d.output ? "idle" : "controller"), outputLatencyMs: Math.round(client.audio.ctx.outputLatency * 1000 || client.audio.ctx.baseLatency * 1000) || null, calConfidence: p.calConfidence, note: p.error, at: Date.now() } };
