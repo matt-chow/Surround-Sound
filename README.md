@@ -24,7 +24,7 @@ The name, colors and app manifest all come from `src/shared/brand.ts` (the build
   - Presets: mono, stereo, 2.1, 4.0, and a virtual 5.1-style layout.
   - Per-device gain, balance, 3-band EQ and bass management.
   - A calibration wizard: placement plan, test clicks, and an experimental microphone measurement. The measurement asks consent first, stays on the device and uploads nothing.
-- **Screens:** the host sees the transport, queue, invite and settings. A listener sees their own speaker: volume, mute, channel and offset. An opt-in toggle lets the host adjust a listener's speaker. The app installs as a PWA.
+- **Screens:** the host sees the transport, queue, invite and settings. A listener sees what is playing and one panel for their own speaker: volume and mute up front, with channel, offset, tone and permissions under "More settings". Only the host controls playback: taps on the YouTube video are blocked, and a video paused from a lock screen or media key resumes. An opt-in toggle lets the host adjust a listener's speaker. The app installs as a PWA.
 
 ## Honest limits
 

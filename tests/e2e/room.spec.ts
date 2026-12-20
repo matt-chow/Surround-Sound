@@ -119,11 +119,12 @@ test("listener controls its own speaker; the host needs permission", async ({ br
 
   await host.page.getByRole("button", { name: "Options for Den" }).click();
   await expect(host.page.getByLabel("Channel for Den")).toBeDisabled();
-  await lis.page.getByRole("tab", { name: "Room" }).click();
+  // Listeners get one panel, no tabs; permissions and the rest sit under "More settings".
+  await expect(lis.page.getByRole("tab")).toHaveCount(0);
+  await lis.page.getByText("More settings").click();
   await lis.page.getByText("Let the host adjust this speaker").click();
   await expect(host.page.getByLabel("Channel for Den")).toBeEnabled();
   await host.page.getByLabel("Channel for Den").selectOption("L");
-  await lis.page.getByRole("tab", { name: "Your speaker" }).click();
   await expect(lis.page.getByLabel("Channel", { exact: true })).toHaveValue("L");
 });
 

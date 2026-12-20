@@ -176,7 +176,10 @@ export class YouTubeAdapter implements Adapter {
   }
 
   private onState(s: number) {
+    const was = this.state;
     this.state = s;
+    // Paused from outside the room (lock screen, media keys) while the room plays: play on; drift correction then re-aligns.
+    if (s === S.PAUSED && was === S.PLAYING && this.wantPlaying) this.player?.playVideo();
     this.stateWaiters.forEach((w) => w(s));
     if (s === S.ENDED) {
       this.wantPlaying = false;

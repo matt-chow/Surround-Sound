@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import type { RoomView } from "../../shared/protocol";
 import type { RoomClient, Snapshot } from "../room";
 import { localNow } from "../sync/clock";
+import { policyFor } from "../sync/drift";
 import { Brand } from "./App";
 import { Calibrate } from "./calibrate";
 import { fmtTime, Icon, Lamp, Meter, type LampTone } from "./controls";
@@ -32,7 +33,9 @@ export function syncLamp(snap: Snapshot): { tone: LampTone; text: string } {
   if (p.phase === "buffering" || p.phase === "loading") return { tone: "warn", text: p.phase === "loading" ? "Loading" : "Buffering" };
   if (p.phase === "playing") {
     if (p.driftMs === null) return { tone: "warn", text: "Locking" };
-    const tight = snap.room?.settings.mode === "physical" ? 15 : 120;
+    const mode = snap.room?.settings.mode ?? "physical";
+    // Never stricter than what the engine is corrected to: YouTube can only be held within 80/200 ms.
+    const tight = Math.max(mode === "physical" ? 15 : 120, p.engine ? policyFor(p.engine, mode).deadbandMs : 0);
     return Math.abs(p.driftMs) <= tight ? { tone: "ok", text: "In step" } : { tone: "warn", text: "Correcting" };
   }
   if (p.phase === "ready") return { tone: "ok", text: "Ready" };
@@ -43,7 +46,7 @@ export function RoomScreen({ client, snap, onLeave }: { client: RoomClient; snap
   const { room, me, isHost } = snap;
   const [picked, setTab] = useState<"speaker" | "sound" | "calibrate" | "diag" | null>(null);
   const fallback = me?.output ? "speaker" : "sound";
-  const tab = (picked === "speaker" && !me?.output) || (picked === "calibrate" && !isHost) ? fallback : (picked ?? fallback);
+  const tab = picked === "speaker" && !me?.output ? fallback : (picked ?? fallback);
   const announce = useRef<HTMLDivElement>(null);
 
   // Errors from the server and host changes are announced politely.
@@ -105,13 +108,25 @@ export function RoomScreen({ client, snap, onLeave }: { client: RoomClient; snap
           </button>
         </aside>
 
+        {!isHost ? (
+          // Listeners get one panel: their speaker, with room permissions folded into "More settings".
+          <section className="panel desk" aria-label="Your speaker">
+            {me.output ? (
+              <SpeakerPanel client={client} snap={snap}>
+                <SoundSetup client={client} snap={snap} />
+              </SpeakerPanel>
+            ) : (
+              <SoundSetup client={client} snap={snap} />
+            )}
+          </section>
+        ) : (
         <section className="panel desk" aria-label="Settings">
           <div className="tabs" role="tablist" aria-label="Settings sections">
             {(
               [
-                me.output && ["speaker", isHost ? "Speaker" : "Your speaker"],
+                me.output && ["speaker", "Speaker"],
                 ["sound", "Room"],
-                isHost && ["calibrate", "Calibrate"],
+                ["calibrate", "Calibrate"],
                 ["diag", "Diagnostics"],
               ].filter(Boolean) as [typeof tab, string][]
             ).map(([k, label]) => (
@@ -123,10 +138,11 @@ export function RoomScreen({ client, snap, onLeave }: { client: RoomClient; snap
           <div role="tabpanel" id={`pane-${tab}`} aria-labelledby={`tab-${tab}`} className="tabpanel">
             {tab === "speaker" && me.output && <SpeakerPanel client={client} snap={snap} />}
             {tab === "sound" && <SoundSetup client={client} snap={snap} />}
-            {tab === "calibrate" && isHost && <Calibrate client={client} snap={snap} />}
+            {tab === "calibrate" && <Calibrate client={client} snap={snap} />}
             {tab === "diag" && <Diagnostics client={client} snap={snap} />}
           </div>
         </section>
+        )}
       </main>
     </div>
   );
@@ -236,7 +252,7 @@ function NowPlaying({ snap }: { snap: Snapshot }) {
   const waiting = pb.status === "preparing" ? room.devices.filter((d) => d.output && d.connected && !pb.ready.includes(d.id) && !pb.failed[d.id]) : [];
   return (
     <div className="now">
-      <h2 className="now-title">{item ? item.title : room.queue.length ? "Press play to start the tape" : "Nothing queued yet"}</h2>
+      <h2 className="now-title">{item ? item.title : !snap.isHost ? "Waiting for the host to press play" : room.queue.length ? "Press play to start the tape" : "Nothing queued yet"}</h2>
       {item && (
         <p className="now-meta muted small">
           {item.media.kind === "youtube" ? "YouTube" : item.media.kind === "p2p" ? "Shared file" : "Link"}
